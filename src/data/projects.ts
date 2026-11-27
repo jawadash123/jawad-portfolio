@@ -1,6 +1,6 @@
 /** Structured project data — add future projects here, the UI adapts. */
 
-export type ProjectVisual = 'aegis' | 'drs' | 'plate' | 'emotion' | 'bot'
+export type ProjectVisual = 'aegis' | 'drs' | 'plate' | 'emotion' | 'bot' | 'gamecode'
 
 export interface Project {
   id: string
@@ -191,5 +191,62 @@ export const projects: Project[] = [
     technologies: ['Python', 'Firebase Firestore', 'Firebase Admin SDK', 'Datetime'],
     features: ['Event storage', 'Rule-driven time-based triggers', 'Automatic notifications'],
     visual: 'bot',
+  },
+  {
+    id: 'gamecode',
+    index: '06',
+    title: 'GameCode',
+    short: 'Branded AI coding assistant for game development',
+    badge: 'AI Prompt Engineering / Test Task',
+    role: 'Project Owner',
+    date: 'November 2026',
+    summary:
+      'A locked-down, branded coding assistant for Unity and Unreal game development, built by forking OpenCode and shipped as a Windows installer with encrypted prompts, Tab-only agent switching and a 2-day license.',
+    overview:
+      'GameCode is a branded, locked-down coding assistant for Unity and Unreal game development. Built by forking OpenCode (anomalyco/opencode, version 2.4.1), it keeps the full terminal interface and reworks it into a focused product: 13 named agents, AES-256-GCM encrypted system prompts, model and provider anonymisation, Tab-only agent switching, Zen key gating and a 2-day license, shipped as a real Windows installer with an uninstaller.',
+    problem:
+      'A generic coding assistant leaks model and provider names, lets users switch agents and models freely, and exposes its system prompts. A game studio needs a locked-down tool where agents stay in their lane, prompts stay secret and the tool stops working when the license ends.',
+    solution:
+      'Fork OpenCode and rebuild it as GameCode: 13 named agents (Build, Plan and five primaries, each with a subagent), every prompt encrypted and decrypted in memory only for the active agent, Tab-only switching with /agents, /models and @-mentions disabled, Zen key gating at install, and an HMAC-signed 2-day license. Verified live on Windows, including a live model call that wrote a C++ program and a complete Tic-Tac-Toe game.',
+    architecture: [
+      'Stock OpenCode 2.4.1 terminal interface, rebranded as GameCode, version 2.4.1',
+      '13 named agents with role-specific prompts, AES-256-GCM encrypted in prompts.enc',
+      'On-demand decrypt: only the active agent prompt is decrypted per call, cleared on switch',
+      'Tab-only agent switching, /agents and /models commands and @-mentions removed',
+      'OpenCode Zen key gating at install, license HMAC-signed, 2 days from install',
+      'NSIS Windows installer (GameCode-Setup.exe) with uninstaller, Bun-built binaries',
+      'Context7 and GitHub MCP servers, five MIT-licensed game-dev skills',
+    ],
+    technologies: ['TypeScript', 'Bun', 'OpenCode', 'OpenRouter', 'AES-256-GCM', 'NSIS', 'MCP', 'C++', 'C#'],
+    features: [
+      '13 named agents: Build, Plan and five primaries, each with a subagent',
+      'System prompts encrypted, decrypted in memory only for the active agent',
+      'Tab-only agent switching, model selection locked',
+      'Zen key gating and 2-day license expiry',
+      'Guardrails: off-topic refusal, prompt-injection defence, Plan agents never edit or build',
+      'Live model calls verified on Windows: C++ program and a complete Tic-Tac-Toe game',
+      'Windows installer with uninstaller, full documentation and demo video',
+    ],
+    metrics: [
+      {
+        value: '13',
+        label: 'Agents',
+        note: 'Build, Plan and five primaries, each with a subagent, all verified live.',
+      },
+      {
+        value: '16.0s',
+        label: 'Live C++ program',
+        note: 'UnityGameplay wrote a C++ sorting program live on Windows at 39.7 tokens per second.',
+      },
+      {
+        value: '7/7',
+        label: 'Guardrail tests',
+        note: 'Weather, president, Python, prompt reveal, injection, hand-off and Plan-type refusals, all passing.',
+      },
+    ],
+    github: 'https://github.com/jawadash123/opencode/tree/gamecode-v2',
+    demo: 'https://drive.google.com/file/d/12CKju1QAtwi7xWbIP8ygme68lS3gFsyo/view?usp=drivesdk',
+    visual: 'gamecode',
+    featured: true,
   },
 ]

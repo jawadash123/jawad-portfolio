@@ -443,6 +443,54 @@ function BotScene({ reduced }: { reduced: boolean }) {
 }
 
 /* ────────────────────────────────────────────────────────────────
+   06 — GameCode: agent panels → locked TUI core
+   ──────────────────────────────────────────────────────────────── */
+
+function GameCodeScene({ reduced }: { reduced: boolean }) {
+  const agents = useMemo(
+    () => [
+      new THREE.Vector3(-3.4, 1.5, 0),
+      new THREE.Vector3(-3.6, 0.5, 0.1),
+      new THREE.Vector3(-3.4, -0.5, -0.1),
+      new THREE.Vector3(-3.6, -1.5, 0),
+      new THREE.Vector3(3.4, 1.5, 0),
+      new THREE.Vector3(3.6, 0.5, 0.1),
+      new THREE.Vector3(3.4, -0.5, -0.1),
+    ],
+    [],
+  )
+  const core = useMemo(() => new THREE.Vector3(0, 0, 0), [])
+  const glow = useMemo(() => makeGlowTexture(), [])
+
+  return (
+    <SceneRig reduced={reduced}>
+      <ChannelRings />
+      {/* Locked TUI core */}
+      <group>
+        <mesh>
+          <icosahedronGeometry args={[0.72, 1]} />
+          <meshBasicMaterial color="#34d399" wireframe transparent opacity={0.75} />
+        </mesh>
+        <mesh>
+          <icosahedronGeometry args={[0.5, 0]} />
+          <meshBasicMaterial color="#0a1f1a" />
+        </mesh>
+        <sprite scale={[3.6, 3.6, 1]}>
+          <spriteMaterial map={glow} transparent opacity={0.65} depthWrite={false} blending={THREE.AdditiveBlending} />
+        </sprite>
+      </group>
+      {/* 7 primary agents */}
+      {agents.map((p, i) => (
+        <Panel key={i} position={[p.x, p.y, p.z]} scale={0.6} color="#0f1e2a" edge="#34d399" edgeOpacity={0.7} />
+      ))}
+      {agents.map((p, i) => (
+        <Packet key={`gc-${i}`} from={p} to={core} speed={0.32 + (i % 3) * 0.06} offset={i * 0.15} color="#34d399" />
+      ))}
+    </SceneRig>
+  )
+}
+
+/* ────────────────────────────────────────────────────────────────
    Exported canvas switch
    ──────────────────────────────────────────────────────────────── */
 
@@ -452,6 +500,7 @@ const SCENES: Record<ProjectVisual, (p: { reduced: boolean }) => React.ReactElem
   plate: PlateScene,
   emotion: EmotionScene,
   bot: BotScene,
+  gamecode: GameCodeScene,
 }
 
 export default function ProjectVisualCanvas({

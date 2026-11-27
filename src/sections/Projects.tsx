@@ -35,6 +35,11 @@ const OVERLAYS: Record<Project['visual'], { text: string; style: React.CSSProper
     { text: 'FIRESTORE', style: { top: '18%', left: '14%' } },
     { text: 'TRIGGER RULES', style: { top: '26%', right: '14%' } },
   ],
+  gamecode: [
+    { text: 'TAB · AGENTS', style: { top: '18%', left: '12%' } },
+    { text: 'AES-256-GCM', style: { top: '26%', right: '14%' } },
+    { text: '13 AGENTS', style: { bottom: '18%', right: '16%' } },
+  ],
 }
 
 const BOT_CHIPS = [
